@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamPro | Online Examination System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="brand">Exam<span>Pro</span></div>
+        <div id="headerUser">Online Examination Portal</div>
+        <button id="logoutBtn" class="hidden" onclick="logout()">Logout</button>
+    </header>
+
+    <main class="container">
+
+        <!-- LOGIN SECTION -->
+        <section id="loginSection" class="panel auth-panel">
+            <h1>Welcome to ExamPro</h1>
+            <p class="muted">Your online examination platform</p>
+
+            <div class="tabs">
+                <button id="studentTab" class="tab active"
+                    onclick="showLogin('student')">Student</button>
+                <button id="adminTab" class="tab"
+                    onclick="showLogin('admin')">Admin</button>
+            </div>
+
+            <form id="loginForm">
+                <label>Email address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
+
+                <label>Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter your password" required>
+
+                <button type="submit" class="primary full">
+                    Login
+                </button>
+            </form>
+
+            <div id="registerArea">
+                <p class="muted">New student?
+                    <button class="link-btn"
+                        onclick="showRegister()">Create account</button>
+                </p>
+            </div>
+
+            <div id="registerForm" class="hidden">
+                <h3>Student Registration</h3>
+                <form id="signupForm">
+                    <label>Full name</label>
+                    <input id="regName" required placeholder="Full name">
+
+                    <label>Email address</label>
+                    <input id="regEmail" type="email" required
+                        placeholder="Email address">
+
+                    <label>Password</label>
+                    <input id="regPassword" type="password"
+                        minlength="4" required placeholder="Create password">
+
+                    <button class="primary full" type="submit">
+                        Register
+                    </button>
+                </form>
+                <button class="link-btn" onclick="showLogin('student')">
+                    Back to login
+                </button>
+            </div>
+
+            <p id="loginMessage" class="message"></p>
+        </section>
+
+        <!-- STUDENT DASHBOARD -->
+        <section id="studentDashboard" class="hidden">
+            <div class="welcome">
+                <h1>Student Dashboard</h1>
+                <p>Welcome, <strong id="studentName"></strong></p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Available Exams</span>
+                    <h2 id="availableCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Completed Exams</span>
+                    <h2 id="completedCount">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Average Score</span>
+                    <h2 id="averageScore">0%</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Available Examinations</h2>
+                <div id="examList"></div>
+            </div>
+
+            <div class="panel">
+                <h2>My Examination Results</h2>
+                <div id="studentResults"></div>
+            </div>
+        </section>
+
+        <!-- EXAMINATION SECTION -->
+        <section id="examSection" class="hidden">
+            <div class="exam-heading">
+                <div>
+                    <h1 id="examTitle">Examination</h1>
+                    <p id="questionProgress" class="muted"></p>
+                </div>
+                <div class="timer-box">
+                    Time Remaining
+                    <h2 id="timer">00:00</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div id="questionArea"></div>
+
+                <div class="exam-navigation">
+                    <button class="secondary" id="previousBtn"
+                        onclick="previousQuestion()">Previous</button>
+                    <button class="primary" id="nextBtn"
+                        onclick="nextQuestion()">Next</button>
+                    <button class="danger hidden" id="submitExamBtn"
+                        onclick="submitExam()">Submit Exam</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN DASHBOARD -->
+        <section id="adminDashboard" class="hidden">
+            <div class="welcome">
+                <h1>Administrator Dashboard</h1>
+                <p>Manage examinations and student performance.</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Registered Students</span>
+                    <h2 id="adminStudents">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Total Questions</span>
+                    <h2 id="adminQuestions">0</h2>
+                </div>
+                <div class="stat-card">
+                    <span>Exams Completed</span>
+                    <h2 id="adminAttempts">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Add Examination Question</h2>
+                <form id="questionForm">
+                    <label>Question</label>
+                    <textarea id="questionText" required
+                        placeholder="Enter examination question"></textarea>
+
+                    <div class="option-grid">
+                        <div>
+                            <label>Option A</label>
+                            <input id="optionA" required>
+                        </div>
+                        <div>
+                            <label>Option B</label>
+                            <input id="optionB" required>
+                        </div>
+                        <div>
+                            <label>Option C</label>
+                            <input id="optionC" required>
+                        </div>
+                        <div>
+                            <label>Option D</label>
+                            <input id="optionD" required>
+                        </div>
+                    </div>
+
+                    <label>Correct Answer</label>
+                    <select id="correctAnswer" required>
+                        <option value="">Choose correct answer</option>
+                        <option value="0">Option A</option>
+                        <option value="1">Option B</option>
+                        <option value="2">Option C</option>
+                        <option value="3">Option D</option>
+                    </select>
+
+                    <button type="submit" class="primary">
+                        Add Question
+                    </button>
+                </form>
+                <p id="adminMessage" class="message"></p>
+            </div>
+
+            <div class="panel">
+                <h2>Question Bank</h2>
+                <div id="adminQuestionList"></div>
+            </div>
+
+            <div class="panel">
+                <h2>All Student Results</h2>
+                <div id="adminResults"></div>
+            </div>
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="resultSection" class="hidden">
+            <div class="panel result-panel">
+                <div class="result-icon">✓</div>
+                <h1>Examination Submitted!</h1>
+                <p class="muted">Your examination has been marked.</p>
+                <h2 id="resultScore">0%</h2>
+                <p id="resultDetails"></p>
+                <button class="primary" onclick="returnToDashboard()">
+                    Back to Dashboard
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 ExamPro | Online Examination System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
